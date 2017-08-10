@@ -91,7 +91,7 @@ router bgp 100
                 -keepalive 100 -holdtime 50000 -nolisten
 ```
 
-Note that we configured both bgpd and bgp_simple.pl to use a very high holdtime (50.000 seconds, or ~833 minutes). This is necessary because bgp_simple.pl takes a lot of time to send all routes from the MRT dump, and it doesn't send any BGP Keepalive until it's done with the routes.
+Note that we configured both `bgpd` and `bgp_simple.pl` to use a very high holdtime (50.000 seconds, or ~833 minutes). This is necessary because bgp_simple.pl takes a lot of time to send all routes from the MRT dump, and it doesn't send any BGP Keepalive until it's done with the routes.
 
 #### Verification
 
@@ -142,12 +142,12 @@ Using `vtysh` we can see the BGP RIB (it takes ~9 hours to receive the full dump
 
 IPv4 Unicast Summary:
 BGP router identifier 10.0.255.100, local AS number 100 vrf-id 0
-BGP table version 10006
-RIB entries 18590, using 2614 KiB of memory
+BGP table version 57386
+RIB entries 106981, using 15 MiB of memory
 Peers 1, using 19 KiB of memory
 
 Neighbor        V         AS MsgRcvd MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd
-103.30.30.3     4         13   10002    9703        0    0    0 00:09:40         9999
+103.30.30.3     4         13   57385   54251        0    0    0 00:48:27        57383
 
 Total number of neighbors 1
 ```
