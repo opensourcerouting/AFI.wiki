@@ -101,6 +101,7 @@ Before proceeding with the tests, enter the following commands to create the run
 And start the AFI client in the global network namespace:
 ```
 # cd example-clients/afi-client-linux
+# make
 # ./run-afi-client-linux 128.0.0.16:50051 128.0.0.16:9002
 ```
 
