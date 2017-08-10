@@ -51,6 +51,8 @@ $ git clone https://github.com/xdel/bgpsimple.git
 
 Finally, apply this patch to allow pacing the advertisements: https://hastebin.com/ipisohuten.diff
 
+Since our AFI client relies on Netlink to mirror the Linux routing table into AFI, and Netlink is not a reliable protocol like TCP, we need to slow down the advertisements to reduce the chance of losing some Netlink messages.
+
 ## Testing
 
 #### FRR configuration
@@ -88,4 +90,7 @@ router bgp 100
                 -peeras 100 -p bgp_fulltable_sao_paulo -n -m 10000\
                 -keepalive 100 -holdtime 10000 -nolisten
 ```
+
+Note that we configured both bgpd and bgp_simple.pl to use a very high holdtime (10.000 seconds, or ~166 minutes). This is necessary because bgp_simple.pl takes a lot of time to send all routes from the MRT dump, and it doesn't send any BGP keepalive until it's done with the routes.
+
 #### Verification
