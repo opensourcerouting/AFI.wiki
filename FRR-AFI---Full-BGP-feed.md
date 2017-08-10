@@ -5,7 +5,7 @@
 In the RIPE website choose a BGP route collector and download a full MRT dump (files starting with bview.*):
 https://www.ripe.net/analyse/internet-measurements/routing-information-service-ris/ris-raw-data
 
-Example (dump from São Paulo - 08/09/2017 - 680k routes):
+Example (MRT dump from São Paulo - 08/09/2017 - 680k routes):
 ```
 $ wget http://data.ris.ripe.net/rrc15/2017.08/bview.20170809.0000.gz
 ```
@@ -66,15 +66,22 @@ router bgp 100
 !
 ```
 
-#### Starting FRR and the bgpsimple script
+#### Running
 
-1 - Start zebra and bgpd in the global network namespace:
+1 - Start the AFI client:
+```
+# cd example-clients/afi-client-linux
+# make
+# ./run-afi-client-linux 128.0.0.16:50051 128.0.0.16:9002
+```
+
+2 - In another shell, start zebra and bgpd:
 ```
 # zebra -d
 # bgpd -d
 ```
 
-2 - Start the `bgpsimple` script in vrouter3:
+3 - Start the `bgpsimple` script in vrouter3:
 ```
 # ip netns exec vrouter3 bash
 # bgp_simple.pl -myas 13 -myip 103.30.30.3 -peerip 103.30.30.1\
