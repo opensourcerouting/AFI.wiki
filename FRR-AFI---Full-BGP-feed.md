@@ -5,7 +5,7 @@
 In the RIPE website choose a BGP route collector and download a full MRT dump (files starting with bview.*):
 https://www.ripe.net/analyse/internet-measurements/routing-information-service-ris/ris-raw-data
 
-Example:
+Example (dump from São Paulo - 08/09/2017 - 680k routes):
 ```
 $ wget http://data.ris.ripe.net/rrc15/2017.08/bview.20170809.0000.gz
 ```
@@ -31,10 +31,11 @@ $ zcat bview.20170809.0000.gz | bgpdump -m - > bgp_fulltable_sao_paulo
 
 It's also recommended to remove duplicate routes using awk:
 ```
-$ awk -F'|' '{ if (a[$6]++ == 0) print $0 }' bgp_fulltable_sao_paulo > bgp_fulltable_sao_paulo_uniq
+$ awk -F'|' '{ if (a[$6]++ == 0) print $0 }'\
+      bgp_fulltable_sao_paulo > bgp_fulltable_sao_paulo_uniq
 ```
 
-> NOTE: a full BGP dump in the TABLE_DUMP_V2 format can be download from this link: https://www.dropbox.com/s/jws8jbiflvty4hc/bgp_fulltable_sao_paulo_ipv4_2017_08_09?dl=0
+> NOTE: a full BGP dump in the TABLE_DUMP_V2 format can be download from this link: https://www.dropbox.com/s/jws8jbiflvty4hc/bgp_fulltable_sao_paulo_ipv4_2017_08_09?dl=0 (91.7 MB)
 
 #### 4. Download and install the bgpsimple script
 
@@ -76,8 +77,8 @@ router bgp 100
 2 - Start the `bgpsimple` script in vrouter3:
 ```
 # ip netns exec vrouter3 bash
-# bgp_simple.pl -myas 13 -myip 103.30.30.3 -peerip 103.30.30.1 -peeras 100\
-                -p bgp_fulltable_sao_paulo -n -m 10000 -keepalive 100 -holdtime 10000 -nolisten
+# bgp_simple.pl -myas 13 -myip 103.30.30.3 -peerip 103.30.30.1\
+                -peeras 100 -p bgp_fulltable_sao_paulo -n -m 10000\
+                -keepalive 100 -holdtime 10000 -nolisten
 ```
-
 #### Verification
